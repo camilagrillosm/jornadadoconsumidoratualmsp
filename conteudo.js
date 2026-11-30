@@ -217,8 +217,8 @@ window.PAINEL = {
     },
     {
       id: "parque",
-      nome: "Parque de\nbrincar",
-      titulo: "Parque de brincar",
+      nome: "Mini\nParque",
+      titulo: "Mini Parque",
       conteudo: {
         sentimentos: `
           <p><strong>Alegria &amp; realização</strong></p>
