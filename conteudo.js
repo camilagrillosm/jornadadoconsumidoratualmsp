@@ -186,8 +186,8 @@ window.PAINEL = {
     },
     {
       id: "primeiro-andar",
-      nome: "1° andar:\nEscritório\n(estúdio)",
-      titulo: "1° andar: Escritório (estúdio)",
+      nome: "1° andar:\nEstúdio",
+      titulo: "1° andar: Estúdio",
       conteudo: {
         sentimentos: `
           <p><strong>Interesse &amp; cansaço</strong></p>
