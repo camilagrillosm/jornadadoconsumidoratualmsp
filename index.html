@@ -8,7 +8,7 @@
 <link rel="preload" href="assets/fonts/baloo-2-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat-latin-700-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css?v=18">
+<link rel="stylesheet" href="fonts.css?v=19">
 <style>
 :root{--fundo:#f4f4f2;--azul:#2e3a8c;--azul-hover:#3a48a8;--vermelho:#E51F60;--vermelho-hover:#C41850;--amarelo:#f5d94a;--cinza:#8a8a8a;--texto:#333;--borda:#4db3f5;--papel:#fffdf8}
 *{box-sizing:border-box}html,body{margin:0}
@@ -69,7 +69,10 @@ main{max-width:1300px;margin:0 auto;padding:0 16px 48px;position:relative}
 @media (max-width:560px){.jornada .seta{font-size:16px;padding:var(--dente) 18px!important}}
 @keyframes descer{from{opacity:0;transform:translateY(-30px)}}
 /* entrada suave: espera as fontes carregarem para todas as animações começarem juntas, sem troca de fonte no meio */
-body.esperando .vista,body.esperando .titulo-inicial .letra,body.esperando .jornada li,body.esperando .dica{animation-play-state:paused}
+/* página inicial sem animações nem transições: tudo aparece pronto, de uma vez */
+#inicio,#inicio *,#inicio *::before,#inicio *::after{animation:none!important;transition:none!important}
+#inicio .seta:hover,#inicio .seta:active{transform:none}
+#inicio .seta::after{display:none}
 </style>
 <section class="vista" id="inicio">
   <h1 class="titulo-inicial" id="titulo-inicial"></h1>
@@ -191,7 +194,7 @@ body.esperando .vista,body.esperando .titulo-inicial .letra,body.esperando .jorn
 
 </main>
 
-<script src="conteudo.js?v=18"></script>
+<script src="conteudo.js?v=19"></script>
 <script>
 (function(){
 const D=window.PAINEL, E=D.etapas, O=D.opcoes;
@@ -201,22 +204,12 @@ const calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 $("cabecalho").innerHTML=D.cabecalho;
 
-/* só começa as animações de entrada quando as fontes estiverem prontas (no máximo 1 s de espera) */
-document.body.classList.add("esperando");
-Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1000))]).then(()=>
-  requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove("esperando"))));
-
 /* ---------- página inicial ---------- */
-let atraso=0;
-$("titulo-inicial").innerHTML=D.tituloInicial.split(/<br\s*\/?>/i).map(linha=>
-  linha.split(" ").map(pal=>`<span style="white-space:nowrap">${[...pal].map(ch=>`<span class="letra" style="animation-delay:${(atraso+=0.035).toFixed(3)}s">${esc(ch)}</span>`).join("")}</span>`).join(" ")
-).join("<br>");
-$("jornada").innerHTML=E.map((e,i)=>`<li style="animation-delay:${0.35+i*0.07}s"><button class="seta" type="button" data-etapa="${e.id}"><span class="seta-numero" aria-hidden="true">${i+1}</span><span class="seta-texto">${esc(e.nome)}</span></button></li>`).join("");
+$("titulo-inicial").innerHTML=D.tituloInicial;
+$("jornada").innerHTML=E.map((e,i)=>`<li><button class="seta" type="button" data-etapa="${e.id}"><span class="seta-numero" aria-hidden="true">${i+1}</span><span class="seta-texto">${esc(e.nome)}</span></button></li>`).join("");
 $("jornada").addEventListener("click",ev=>{
   const b=ev.target.closest(".seta"); if(!b) return;
-  if(calmo){ir(b.dataset.etapa);return}
-  b.classList.add("saindo");
-  setTimeout(()=>{b.classList.remove("saindo");ir(b.dataset.etapa)},380);
+  ir(b.dataset.etapa);
 });
 
 /* ---------- rotas (#chegada, #chegada-sentimentos) ---------- */
@@ -537,15 +530,9 @@ function rota(){
   const {e,o}=ler();
   const ini=$("inicio"), et=$("etapa");
   if(!e){
-    const voltando=etapaAberta!==null;
     etapa=null; etapaAberta=null;
     document.title="Jornada Antiga da Visita";
     et.hidden=true; ini.hidden=false;
-    if(voltando){
-      // reinicia animações das setas ao voltar de uma etapa (uma única medição de layout para todas)
-      const els=[ini,...ini.querySelectorAll(".jornada li,.letra")];
-      els.forEach(x=>x.style.animationName="none"); void ini.offsetWidth; els.forEach(x=>x.style.animationName="");
-    }
     scrollTo(0,0); return;
   }
   ini.hidden=true; et.hidden=false;
