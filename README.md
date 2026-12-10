@@ -3,14 +3,19 @@
 Painel interativo da apresentação de case *A jornada do consumidor na visita pedagógica ao MSP*.
 
 ## Como funciona
-1. **Página inicial**: mostra as setas da jornada. Clique em uma etapa para abri-la.
-2. **Página da etapa**: tem 4 opções (Sentimentos e Expectativas, O que acontece?, Agentes envolvidos, Pontos limitantes).
-3. **Janela de informação**: abre ao clicar em uma opção. Para fechar, use **Voltar**, a tecla Esc ou clique fora da janela.
+1. **Página inicial**: mostra as setas da jornada, numeradas. Clique em uma etapa para abri-la.
+2. **Livro da etapa**: cada etapa abre como um livrinho, com capa, sumário e uma página para cada opção (Sentimentos e Expectativas, O que acontece?, Agentes envolvidos, Pontos limitantes).
+   - Para virar as páginas, arraste, clique nas laterais, use as setas ‹ › embaixo do livro ou as setas do teclado.
+   - No computador o livro aparece aberto, com duas páginas; no celular aparece uma página por vez.
+   - A última página leva para a próxima etapa.
 
-Cada tela tem o próprio endereço (por exemplo, `#/etapa/chegada/sentimentos`), então dá para mandar o link direto de uma tela específica.
+Cada página tem o próprio endereço (por exemplo, `#chegada-sentimentos`), então dá para mandar o link direto de uma página específica.
 
-## Como editar os textos
-Os textos ficam todos em **`conteudo.js`**. Para preencher um conteúdo, basta colocar o texto entre as crases da opção correspondente.
+## Arquivos
+- `index.html`: estrutura, visual e animações do site
+- `conteudo.js`: todos os textos (único arquivo a editar para mudar o conteúdo)
+- `fonts.css` e `assets/fonts/`: fontes salvas no próprio site
+- `assets/`: logos
 
 ## Como abrir
-Abra o arquivo `index.html` no navegador. Para colocar o site online, ative o GitHub Pages em Settings → Pages → branch → `/ (root)`.
+Abra o arquivo `index.html` no navegador. O site fica online pelo GitHub Pages (Settings → Pages → branch `main` → `/ (root)`).
