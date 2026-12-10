@@ -8,11 +8,11 @@
 <link rel="preload" href="assets/fonts/baloo-2-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat-latin-700-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css?v=17">
+<link rel="stylesheet" href="fonts.css?v=18">
 <style>
 :root{--fundo:#f4f4f2;--azul:#2e3a8c;--azul-hover:#3a48a8;--vermelho:#E51F60;--vermelho-hover:#C41850;--amarelo:#f5d94a;--cinza:#8a8a8a;--texto:#333;--borda:#4db3f5;--papel:#fffdf8}
 *{box-sizing:border-box}html,body{margin:0}
-body{background:var(--fundo);color:var(--texto);font-family:"Roboto",system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body{background:var(--fundo);color:var(--texto);font-family:"Roboto",system-ui,sans-serif;min-height:100vh;overflow-x:hidden;overflow-x:clip}
 button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--borda);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -48,7 +48,7 @@ main{max-width:1300px;margin:0 auto;padding:0 16px 48px;position:relative}
 @keyframes pular{from{opacity:0;transform:translateY(.4em) scale(.7)}}
 .jornada{display:flex;gap:6px;list-style:none;width:min(calc(100vw - 32px),1460px);position:relative;left:50%;transform:translateX(-50%);margin:clamp(32px,5vw,80px) 0 0;padding:0}
 .jornada li{flex:1 1 0;min-width:0;animation:deslizar .5s cubic-bezier(.2,.9,.3,1.2) backwards}
-@keyframes deslizar{from{opacity:0;transform:translateX(-40px)}}
+@keyframes deslizar{from{opacity:0;transform:translateX(-14px)}}
 .seta{--ponta:28px;width:100%;position:relative;height:clamp(120px,13vw,195px);border:0;background:var(--vermelho);color:#fff;font-family:"Montserrat",sans-serif;font-style:italic;font-weight:700;font-size:clamp(14px,1.7vw,25px);line-height:1.1;white-space:pre-line;padding:0 calc(var(--ponta) - 4px) 0 calc(var(--ponta) + 6px);clip-path:polygon(0 0,calc(100% - var(--ponta)) 0,100% 50%,calc(100% - var(--ponta)) 100%,0 100%,var(--ponta) 50%);transition:background .2s,transform .25s cubic-bezier(.3,1.6,.5,1)}
 .seta::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}
 .seta:hover{background:var(--vermelho-hover);transform:translateY(-8px) scale(1.03)}
@@ -69,7 +69,6 @@ main{max-width:1300px;margin:0 auto;padding:0 16px 48px;position:relative}
 @media (max-width:560px){.jornada .seta{font-size:16px;padding:var(--dente) 18px!important}}
 @keyframes descer{from{opacity:0;transform:translateY(-30px)}}
 /* entrada suave: espera as fontes carregarem para todas as animações começarem juntas, sem troca de fonte no meio */
-.jornada li,.titulo-inicial .letra{will-change:transform,opacity}
 body.esperando .vista,body.esperando .titulo-inicial .letra,body.esperando .jornada li,body.esperando .dica{animation-play-state:paused}
 </style>
 <section class="vista" id="inicio">
@@ -192,7 +191,7 @@ body.esperando .vista,body.esperando .titulo-inicial .letra,body.esperando .jorn
 
 </main>
 
-<script src="conteudo.js?v=17"></script>
+<script src="conteudo.js?v=18"></script>
 <script>
 (function(){
 const D=window.PAINEL, E=D.etapas, O=D.opcoes;
