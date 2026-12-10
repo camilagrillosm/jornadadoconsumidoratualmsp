@@ -6,7 +6,9 @@
 <title>Jornada Antiga da Visita</title>
 <meta name="claude:search" content="Painel interativo da jornada do consumidor na visita pedagógica ao MSP Estúdios. Cada etapa da jornada é uma seta rosa que abre um livrinho; a pessoa arrasta ou clica para virar as páginas com sentimentos, o que acontece, agentes e pontos limitantes. Visual em rosa, azul-marinho e amarelo, estilo livro animado com virada de página.">
 <link rel="preload" href="assets/fonts/baloo-2-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css?v=16">
+<link rel="preload" href="assets/fonts/montserrat-latin-700-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css?v=17">
 <style>
 :root{--fundo:#f4f4f2;--azul:#2e3a8c;--azul-hover:#3a48a8;--vermelho:#E51F60;--vermelho-hover:#C41850;--amarelo:#f5d94a;--cinza:#8a8a8a;--texto:#333;--borda:#4db3f5;--papel:#fffdf8}
 *{box-sizing:border-box}html,body{margin:0}
@@ -66,6 +68,9 @@ main{max-width:1300px;margin:0 auto;padding:0 16px 48px;position:relative}
 .jornada .seta-numero{font-size:clamp(11px,8cqw,17px)}
 @media (max-width:560px){.jornada .seta{font-size:16px;padding:var(--dente) 18px!important}}
 @keyframes descer{from{opacity:0;transform:translateY(-30px)}}
+/* entrada suave: espera as fontes carregarem para todas as animações começarem juntas, sem troca de fonte no meio */
+.jornada li,.titulo-inicial .letra{will-change:transform,opacity}
+body.esperando .vista,body.esperando .titulo-inicial .letra,body.esperando .jornada li,body.esperando .dica{animation-play-state:paused}
 </style>
 <section class="vista" id="inicio">
   <h1 class="titulo-inicial" id="titulo-inicial"></h1>
@@ -187,7 +192,7 @@ main{max-width:1300px;margin:0 auto;padding:0 16px 48px;position:relative}
 
 </main>
 
-<script src="conteudo.js?v=16"></script>
+<script src="conteudo.js?v=17"></script>
 <script>
 (function(){
 const D=window.PAINEL, E=D.etapas, O=D.opcoes;
@@ -196,6 +201,11 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&qu
 const calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 $("cabecalho").innerHTML=D.cabecalho;
+
+/* só começa as animações de entrada quando as fontes estiverem prontas (no máximo 1 s de espera) */
+document.body.classList.add("esperando");
+Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1000))]).then(()=>
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove("esperando"))));
 
 /* ---------- página inicial ---------- */
 let atraso=0;
@@ -528,12 +538,15 @@ function rota(){
   const {e,o}=ler();
   const ini=$("inicio"), et=$("etapa");
   if(!e){
+    const voltando=etapaAberta!==null;
     etapa=null; etapaAberta=null;
     document.title="Jornada Antiga da Visita";
     et.hidden=true; ini.hidden=false;
-    ini.style.animation="none"; void ini.offsetWidth; ini.style.animation="";
-    // reinicia animações das setas
-    ini.querySelectorAll(".jornada li,.letra").forEach(x=>{x.style.animationName="none";void x.offsetWidth;x.style.animationName=""});
+    if(voltando){
+      // reinicia animações das setas ao voltar de uma etapa (uma única medição de layout para todas)
+      const els=[ini,...ini.querySelectorAll(".jornada li,.letra")];
+      els.forEach(x=>x.style.animationName="none"); void ini.offsetWidth; els.forEach(x=>x.style.animationName="");
+    }
     scrollTo(0,0); return;
   }
   ini.hidden=true; et.hidden=false;
