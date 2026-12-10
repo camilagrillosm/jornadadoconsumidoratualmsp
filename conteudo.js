@@ -64,7 +64,7 @@ window.PAINEL = {
           <p><u><strong>Expectativa</strong></u>: Começar logo o passeio para poder brincar e conhecer o MSP</p>
         `,
         acontece: `
-          <p>Vídeo de boas vindas, com aparição dos primeiros personagens e explicação da visita</p>
+          <p>Vídeo de boas-vindas, com aparição dos primeiros personagens e explicação da visita</p>
           <p>(Mistério da lupa)</p>
         `,
         agentes: `
@@ -122,7 +122,7 @@ window.PAINEL = {
           <p><u><strong>Expectativa</strong></u>: Descobrir algo diferente e ter uma nova experiência legal</p>
         `,
         acontece: `
-          <p>Os estudantes escutam um áudio sobre como fazem as vozes dos personagens e a sala está escura</p>
+          <p>As crianças escutam um áudio sobre a produção das vozes dos personagens, com a sala escura</p>
         `,
         agentes: `
           <ul>
@@ -183,7 +183,7 @@ window.PAINEL = {
         agentes: `
           <ul>
             <li>Professores</li>
-            <li>Artista que faz a amostra</li>
+            <li>Artista que faz a mostra</li>
             <li>Monitores da visita</li>
             <li>Estudantes</li>
           </ul>
@@ -232,7 +232,7 @@ window.PAINEL = {
           <p><u><strong>Expectativa</strong></u>: Comprar coisas que possam (ou não) combinar com amigos</p>
         `,
         acontece: `
-          <p>Estudantes são liberados para irem até a lojinha do MSP e comprarem souvenires</p>
+          <p>Estudantes são liberados para irem até a lojinha do MSP e comprarem suvenires.</p>
         `,
         agentes: `
           <ul>
@@ -243,8 +243,8 @@ window.PAINEL = {
         `,
         limitantes: `
           <ul>
-            <li>Preços difíceis de achar geram dependência nos adultos</li>
-            <li>Produtos sem uma organização categórica confundem a criança no ato da procura para a compra</li>
+            <li>Preços difíceis de achar geram dependência dos adultos</li>
+            <li>Produtos sem uma organização por categoria confundem a criança no ato da procura para a compra</li>
           </ul>
         `
       }
