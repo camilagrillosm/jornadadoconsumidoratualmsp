@@ -1,4 +1,4 @@
-# Jornada Atual da Visita — MSP Estúdios
+# Jornada Antiga da Visita — MSP Estúdios
 
 Painel interativo da apresentação de case *A jornada do consumidor na visita pedagógica ao MSP*.
 

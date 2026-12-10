@@ -19,7 +19,7 @@
   const ir = (hash) => { location.hash = hash; };
 
   function paginaInicial() {
-    document.title = "Jornada Atual da Visita";
+    document.title = "Jornada Antiga da Visita";
     app.innerHTML = `
       <h1 class="titulo-inicial">${dados.tituloInicial}</h1>
       <ol class="jornada">
@@ -38,7 +38,7 @@
     const i = dados.etapas.indexOf(etapa);
     const anterior = dados.etapas[i - 1];
     const proxima = dados.etapas[i + 1];
-    document.title = `${etapa.titulo} · Jornada Atual da Visita`;
+    document.title = `${etapa.titulo} · Jornada Antiga da Visita`;
     app.innerHTML = `
       <div class="etapa-topo">
         <button class="inicio" type="button" data-ir="#/">← Jornada</button>

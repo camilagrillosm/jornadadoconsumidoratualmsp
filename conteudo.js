@@ -17,7 +17,7 @@
 
 window.PAINEL = {
   cabecalho: "Apresentação de case: <em>A jornada consumidor na visita pedagógica ao MSP</em>",
-  tituloInicial: "Jornada atual<br>da visita",
+  tituloInicial: "Jornada antiga<br>da visita",
 
   opcoes: [
     { id: "sentimentos", nome: "Sentimentos e Expectativas" },
