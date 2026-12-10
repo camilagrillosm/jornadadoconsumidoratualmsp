@@ -2,7 +2,7 @@
  * Navegação do painel.
  * Endereços (ficam na barra do navegador, então dá para compartilhar o link direto):
  *   #/                         -> página inicial (setas da jornada)
- *   #/etapa/<id>               -> página da etapa (5 opções)
+ *   #/etapa/<id>               -> página da etapa (4 opções)
  *   #/etapa/<id>/<opcao>       -> página da etapa com a janela de informação aberta
  */
 (function () {

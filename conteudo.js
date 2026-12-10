@@ -7,12 +7,12 @@
  *     id     -> nome curto usado no endereço da página (sem espaço nem acento)
  *     nome   -> texto que aparece na seta (use \n para quebrar a linha)
  *     titulo -> título grande da página da etapa
- *     conteudo -> o texto de cada uma das 5 opções. Pode usar HTML simples:
+ *     conteudo -> o texto de cada uma das 4 opções. Pode usar HTML simples:
  *        <p>parágrafo</p>, <strong>negrito</strong>, <u>sublinhado</u>,
  *        <ul><li>item de lista</li></ul>
  *     Se uma opção estiver vazia (""), o painel mostra "Conteúdo em breve".
  *
- * - "opcoes": as 5 linhas azuis da página de cada etapa.
+ * - "opcoes": as 4 linhas azuis da página de cada etapa.
  */
 
 window.PAINEL = {
@@ -23,7 +23,6 @@ window.PAINEL = {
     { id: "sentimentos", nome: "Sentimentos e Expectativas" },
     { id: "acontece", nome: "O que acontece?" },
     { id: "agentes", nome: "Agentes envolvidos" },
-    { id: "importancia", nome: "Importância pedagógica" },
     { id: "limitantes", nome: "Pontos limitantes" }
   ],
 
@@ -47,9 +46,6 @@ window.PAINEL = {
             <li>Monitores da visita</li>
             <li>Estudantes</li>
           </ul>
-        `,
-        importancia: `
-          <p><strong>Winnicott</strong>: a passagem do cotidiano escolar para a visita traz a criança a uma experiência de “faz de conta” com sentido real</p>
         `,
         limitantes: `
           <ul>
@@ -79,9 +75,6 @@ window.PAINEL = {
             <li>Estudantes</li>
           </ul>
         `,
-        importancia: `
-          <p><strong>Montigneaux</strong>: o vínculo com personagens faz a criança se interessar pelo conteúdo que eles apresentam.</p>
-        `,
         limitantes: `
           <ul>
             <li>Problemas com o vídeo atrapalham a apresentação.</li>
@@ -109,9 +102,6 @@ window.PAINEL = {
             <li>Monitores da visita</li>
             <li>Estudantes</li>
           </ul>
-        `,
-        importancia: `
-          <p><strong>Vygotsky</strong>: a criança aprende pela linguagem e pela mediação de adultos e pares; o guia transforma o conteúdo em conhecimento</p>
         `,
         limitantes: `
           <ul>
@@ -142,9 +132,6 @@ window.PAINEL = {
             <li>Estudantes</li>
           </ul>
         `,
-        importancia: `
-          <p><strong>Wallon</strong>: aprender junta emoção e corpo; a escuta atenta e o ambiente escuro são formas da criança processar o conteúdo com seus sentidos</p>
-        `,
         limitantes: `
           <ul>
             <li>Fones que caem ou falham podem interromper a escuta</li>
@@ -172,9 +159,6 @@ window.PAINEL = {
             <li>Monitores da visita</li>
             <li>Estudantes</li>
           </ul>
-        `,
-        importancia: `
-          <p><strong>Huizinga</strong>: o cenário com regras e papéis organiza a exploração como um jogo, o que sustenta o aprendizado</p>
         `,
         limitantes: `
           <ul>
@@ -204,9 +188,6 @@ window.PAINEL = {
             <li>Estudantes</li>
           </ul>
         `,
-        importancia: `
-          <p><strong>Vygotsky</strong>: o conhecimento sobre o trabalho real ganha sentido quando o adulto responde às perguntas, que fazem parte da mediação</p>
-        `,
         limitantes: `
           <ul>
             <li>Ausência da demonstração gera tédio e frustração</li>
@@ -232,10 +213,6 @@ window.PAINEL = {
             <li>Professores</li>
             <li>Estudantes</li>
           </ul>
-        `,
-        importancia: `
-          <p><strong>Winnicott</strong>: o brincar é um espaço de elaboração entre fantasia e realidade</p>
-          <p><strong>Corso</strong>: brincar permite vencer as limitações de ser pequeno</p>
         `,
         limitantes: `
           <ul>
@@ -263,10 +240,6 @@ window.PAINEL = {
             <li>Atendente da lojinha</li>
             <li>Estudantes</li>
           </ul>
-        `,
-        importancia: `
-          <p><strong>Erikson</strong>: a escolha autônoma desenvolve competência de decisão</p>
-          <p><strong>Montigneaux</strong>: a noção de valor e marca muda com a idade</p>
         `,
         limitantes: `
           <ul>

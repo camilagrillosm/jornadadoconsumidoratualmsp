@@ -4,7 +4,7 @@ Painel interativo da apresentação de case *A jornada do consumidor na visita p
 
 ## Como funciona
 1. **Página inicial**: mostra as setas da jornada. Clique em uma etapa para abri-la.
-2. **Página da etapa**: tem 5 opções (Sentimentos e Expectativas, O que acontece?, Agentes envolvidos, Importância pedagógica, Pontos limitantes).
+2. **Página da etapa**: tem 4 opções (Sentimentos e Expectativas, O que acontece?, Agentes envolvidos, Pontos limitantes).
 3. **Janela de informação**: abre ao clicar em uma opção. Para fechar, use **Voltar**, a tecla Esc ou clique fora da janela.
 
 Cada tela tem o próprio endereço (por exemplo, `#/etapa/chegada/sentimentos`), então dá para mandar o link direto de uma tela específica.
