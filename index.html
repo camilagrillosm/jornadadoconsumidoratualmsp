@@ -8,7 +8,7 @@
 <link rel="preload" href="assets/fonts/baloo-2-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat-latin-700-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css?v=21">
+<link rel="stylesheet" href="fonts.css?v=22">
 <style>
 :root{--fundo:#f4f4f2;--azul:#2e3a8c;--azul-hover:#3a48a8;--vermelho:#E51F60;--vermelho-hover:#C41850;--amarelo:#f5d94a;--cinza:#8a8a8a;--texto:#333;--borda:#4db3f5;--papel:#fffdf8}
 *{box-sizing:border-box}html,body{margin:0}
@@ -24,18 +24,17 @@ button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--
 .topo-texto{margin:0;font-family:"Montserrat",sans-serif;font-weight:600;font-size:clamp(12px,1.3vw,16px)}
 .topo-texto em{font-weight:700}
 .topo-logos{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.logo-espm{height:32px}.logo-msp{height:34px}
+.logo-topo{height:34px;width:auto;display:block}
 main{max-width:1300px;margin:0 auto;padding:0 16px 48px;position:relative}
 .vista{animation:entrar .45s ease-out}
 .vista[hidden]{display:none}
 @keyframes entrar{from{opacity:0;transform:translateY(12px)}}
-@media (max-width:560px){.topo{padding-top:16px}.logo-espm{height:24px}.logo-msp{height:26px}}
+@media (max-width:560px){.topo{padding-top:16px}.logo-topo{height:22px}}
 </style>
 <header class="topo">
   <p class="topo-texto" id="cabecalho"></p>
   <div class="topo-logos">
-    <img src="assets/logo-espm.png" alt="ESPM" class="logo-espm">
-    <img src="assets/logo-msp.png" alt="MSP Estúdios" class="logo-msp">
+    <img src="assets/logo-ciso-espm-msp.png" alt="CISO, ESPM e MSP Estúdios" class="logo-topo">
   </div>
 </header>
 
@@ -196,7 +195,7 @@ main{max-width:1300px;margin:0 auto;padding:0 16px 48px;position:relative}
 
 </main>
 
-<script src="conteudo.js?v=21"></script>
+<script src="conteudo.js?v=22"></script>
 <script>
 (function(){
 const D=window.PAINEL, E=D.etapas, O=D.opcoes;
