@@ -8,7 +8,7 @@
 <link rel="preload" href="assets/fonts/baloo-2-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat-latin-700-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css?v=24">
+<link rel="stylesheet" href="fonts.css?v=25">
 <style>
 :root{--fundo:#f4f4f2;--azul:#2e3a8c;--azul-hover:#3a48a8;--vermelho:#E51F60;--vermelho-hover:#C41850;--amarelo:#f5d94a;--cinza:#8a8a8a;--texto:#333;--borda:#4db3f5;--papel:#fffdf8}
 *{box-sizing:border-box}html,body{margin:0}
@@ -195,7 +195,7 @@ main{max-width:1300px;margin:0 auto;padding:0 16px 48px;position:relative}
 
 </main>
 
-<script src="conteudo.js?v=24"></script>
+<script src="conteudo.js?v=25"></script>
 <script>
 (function(){
 const D=window.PAINEL, E=D.etapas, O=D.opcoes;
@@ -387,7 +387,7 @@ function medir(){
 function montar(){
   medir();
   let blocos;
-  if(modoUnico) blocos=paginas.map(p=>[p,null]); // celular: inclui a contracapa como última página
+  if(modoUnico) blocos=paginas.slice(0,7).map(p=>[p,null]); // celular: sem contracapa
   else {
     // livro aberto: à esquerda fica o título da seção que está sendo lida à direita
     const dir=p=>({cls:p.cls+(p.dir?" lado-dir":""),html:p.dir||p.html});
