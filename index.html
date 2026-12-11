@@ -8,7 +8,7 @@
 <link rel="preload" href="assets/fonts/baloo-2-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat-latin-700-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css?v=27">
+<link rel="stylesheet" href="fonts.css?v=29">
 <style>
 :root{--fundo:#f4f4f2;--azul:#2e3a8c;--azul-hover:#3a48a8;--vermelho:#E51F60;--vermelho-hover:#C41850;--amarelo:#f5d94a;--cinza:#8a8a8a;--texto:#333;--borda:#4db3f5;--papel:#fffdf8}
 *{box-sizing:border-box}html,body{margin:0}
@@ -30,6 +30,12 @@ main{max-width:1300px;margin:0 auto;padding:0 16px 48px;position:relative}
 .vista[hidden]{display:none}
 @keyframes entrar{from{opacity:0;transform:translateY(12px)}}
 @media (max-width:560px){.topo{padding-top:16px}.logo-topo{height:22px}}
+/* rodapé com o crédito, no canto inferior esquerdo (mesma fonte do texto do cabeçalho) */
+body{display:flex;flex-direction:column}
+.topo,main,.rodape{width:100%}
+main{flex:1;padding-bottom:16px}
+.rodape{max-width:1300px;margin:0 auto;padding:0 16px 14px}
+.rodape p{margin:0;color:var(--texto)}
 </style>
 <header class="topo">
   <p class="topo-texto" id="cabecalho"></p>
@@ -195,7 +201,11 @@ main{max-width:1300px;margin:0 auto;padding:0 16px 48px;position:relative}
 
 </main>
 
-<script src="conteudo.js?v=27"></script>
+<footer class="rodape">
+  <p class="topo-texto">Site desenvolvido por Camila Grillo (camilagrillosmarques@gmail.com)</p>
+</footer>
+
+<script src="conteudo.js?v=29"></script>
 <script>
 (function(){
 const D=window.PAINEL, E=D.etapas, O=D.opcoes;
