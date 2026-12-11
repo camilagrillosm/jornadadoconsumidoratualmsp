@@ -8,7 +8,7 @@
 <link rel="preload" href="assets/fonts/baloo-2-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat-latin-700-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css?v=25">
+<link rel="stylesheet" href="fonts.css?v=26">
 <style>
 :root{--fundo:#f4f4f2;--azul:#2e3a8c;--azul-hover:#3a48a8;--vermelho:#E51F60;--vermelho-hover:#C41850;--amarelo:#f5d94a;--cinza:#8a8a8a;--texto:#333;--borda:#4db3f5;--papel:#fffdf8}
 *{box-sizing:border-box}html,body{margin:0}
@@ -88,7 +88,7 @@ main{max-width:1300px;margin:0 auto;padding:0 16px 48px;position:relative}
 .trilha button{--p:9px;width:38px;height:28px;border:0;padding:0 0 0 4px;background:rgba(229,31,96,.18);color:var(--vermelho);font-family:"Baloo 2",sans-serif;font-weight:800;font-size:14px;clip-path:polygon(0 0,calc(100% - var(--p)) 0,100% 50%,calc(100% - var(--p)) 100%,0 100%,var(--p) 50%);transition:background .2s,color .2s,transform .2s}
 .trilha button:hover{background:rgba(229,31,96,.4);transform:translateY(-2px)}
 .trilha button[aria-current="true"]{background:var(--vermelho);color:#fff;transform:scale(1.12)}
-.palco{position:relative;margin:8px auto 0;display:flex;justify-content:center;perspective:2200px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.palco{position:relative;margin:8px auto 0;display:flex;overflow-x:clip;justify-content:center;perspective:2200px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .livro{position:relative;width:calc(var(--pw)*2);height:var(--ph);transition:transform .7s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
 .livro.unico{width:var(--pw)}
 .livro.chegando{animation:cair .6s cubic-bezier(.2,1.2,.4,1) backwards}
@@ -195,7 +195,7 @@ main{max-width:1300px;margin:0 auto;padding:0 16px 48px;position:relative}
 
 </main>
 
-<script src="conteudo.js?v=25"></script>
+<script src="conteudo.js?v=26"></script>
 <script>
 (function(){
 const D=window.PAINEL, E=D.etapas, O=D.opcoes;
@@ -347,7 +347,8 @@ const cena=id=>CENAS[id]?`<svg class="cena" viewBox="0 0 240 120" aria-hidden="t
 
 /* ---------- livro ---------- */
 const livro=$("livro"), palco=$("palco");
-let etapa=null, paginas=[], folhas=[], atual=0, modoUnico=false, pw=0, ph=0;
+let etapa=null, paginas=[], folhas=[], atual=0, modoUnico=false, pw=0, ph=0, fechaNoFim=false;
+const ultimoLivro=()=>etapa&&!E[E.indexOf(etapa)+1];
 
 function paginasDa(e){
   const i=E.indexOf(e), prox=E[i+1];
@@ -367,9 +368,8 @@ function paginasDa(e){
       dir:`<div class="texto solto">${t}</div><div class="num-pg">${k+3}</div>`,
       esq:{cls:"titulo-pg",html:`<p class="tp-ponto">Ponto de contato: ${esc(e.titulo)}</p><h3 class="tp-titulo">${esc(o.nome)}</h3><div class="tp-faixa"></div>`}});
   });
-  pg.push({cls:"final",html: prox
-    ? `<button class="seta" type="button" data-etapa="${prox.id}"><span class="seta-numero" aria-hidden="true">${i+2}</span><span class="seta-texto">${esc(prox.nome)}</span></button><button class="inicio-btn" type="button" data-jornada>← Jornada</button>`
-    : `<button class="seta" type="button" data-inicio><span class="seta-texto">Voltar à\npágina inicial</span></button>`});
+  // no último livro não há página final: ele termina fechado, na contracapa
+  if(prox) pg.push({cls:"final",html:`<button class="seta" type="button" data-etapa="${prox.id}"><span class="seta-numero" aria-hidden="true">${i+2}</span><span class="seta-texto">${esc(prox.nome)}</span></button><button class="inicio-btn" type="button" data-jornada>← Jornada</button>`});
   pg.push({cls:"contracapa",html:`<div class="selo"><img src="assets/logo-ciso-espm-msp.png" alt="CISO, ESPM e MSP Estúdios"></div><div class="capa-faixa"></div>`});
   return pg;
 }
@@ -387,8 +387,15 @@ function medir(){
 function montar(){
   medir();
   let blocos;
-  if(modoUnico) blocos=paginas.slice(0,7).map(p=>[p,null]); // celular: sem contracapa
-  else {
+  fechaNoFim=false;
+  if(modoUnico) blocos=paginas.slice(0,7).map(p=>[p,null]); // celular: sem contracapa (no último livro, a contracapa é a 7ª página)
+  else if(ultimoLivro()){
+    // último livro: depois da última dupla o livro fecha mostrando a contracapa
+    const dir=p=>({cls:p.cls+(p.dir?" lado-dir":""),html:p.dir||p.html});
+    blocos=[];
+    for(let k=0;k<=5;k++) blocos.push([dir(paginas[k]), k<5?paginas[k+1].esq:paginas[6]]);
+    fechaNoFim=true;
+  } else {
     // livro aberto: à esquerda fica o título da seção que está sendo lida à direita
     const dir=p=>({cls:p.cls+(p.dir?" lado-dir":""),html:p.dir||p.html});
     blocos=[];
@@ -398,10 +405,11 @@ function montar(){
   }
   livro.innerHTML=blocos.map(([a,b],k)=>`<div class="folha" data-k="${k}">${face(a,"frente")}${face(b,"verso")}</div>`).join("");
   folhas=[...livro.querySelectorAll(".folha")];
-  $("pontos").innerHTML=folhas.map((_,k)=>`<button type="button" aria-label="Ir para ${k+1}" data-ir="${k}"></button>`).join("");
+  $("pontos").innerHTML=[...folhas,...(fechaNoFim?[0]:[])].map((_,k)=>`<button type="button" aria-label="Ir para ${k+1}" data-ir="${k}"></button>`).join("");
   desenhar(false);
 }
-function maxFolha(){ return folhas.length-1; }
+function maxFolha(){ return folhas.length-(fechaNoFim?0:1); }
+const fechadoNoFim=()=>fechaNoFim&&atual===folhas.length;
 function paginaParaFolha(p){ return Math.min(p,maxFolha()); }
 function desenhar(animar=true){
   const N=folhas.length;
@@ -414,7 +422,8 @@ function desenhar(animar=true){
     f.style.opacity=(modoUnico&&virada)?0:1;
     if(!animar){f.offsetWidth; f.style.transition="";}
   });
-  livro.style.transform=(!modoUnico&&atual===0)?"translateX(-25%)":"";
+  livro.style.transform=(!modoUnico&&atual===0)?"translateX(-25%)":fechadoNoFim()?"translateX(25%)":"";
+  livro.classList.toggle("fechado",fechadoNoFim());
   livro.classList.toggle("aberto-esq",!modoUnico&&atual>0);
   $("pag-ant").disabled=atual===0;
   $("pag-prox").disabled=false;
@@ -427,6 +436,7 @@ function desenhar(animar=true){
   }
 }
 function proximaEstacao(){
+  if(ultimoLivro()){ trocarEtapa("",1); return; } // depois da contracapa do último livro: página inicial
   const b=livro.querySelector(".final .seta"); if(!b) return;
   trocarEtapa("inicio" in b.dataset?"":b.dataset.etapa,1);
 }
@@ -469,7 +479,7 @@ function soltar(ev){
   if(!drag) return;
   const d=drag; drag=null;
   if(!d.dir){ // toque simples: lado direito avança, esquerdo volta
-    if(ev.type==="pointerup"&&!ev.target.closest("button")) irPara(atual+(d.lado>.5||modoUnico&&d.lado>.35?1:-1));
+    if(ev.type==="pointerup"&&!ev.target.closest("button")) irPara(atual+(d.lado>.5||modoUnico&&d.lado>.35||fechadoNoFim()?1:-1));
     return;
   }
   if(d.dir===2){ arrastou=true; setTimeout(()=>arrastou=false,50); if(ev.clientX-d.x0<-40) proximaEstacao(); return; }
