@@ -8,7 +8,7 @@
 <link rel="preload" href="assets/fonts/baloo-2-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat-latin-700-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css?v=22">
+<link rel="stylesheet" href="fonts.css?v=23">
 <style>
 :root{--fundo:#f4f4f2;--azul:#2e3a8c;--azul-hover:#3a48a8;--vermelho:#E51F60;--vermelho-hover:#C41850;--amarelo:#f5d94a;--cinza:#8a8a8a;--texto:#333;--borda:#4db3f5;--papel:#fffdf8}
 *{box-sizing:border-box}html,body{margin:0}
@@ -172,8 +172,8 @@ main{max-width:1300px;margin:0 auto;padding:0 16px 48px;position:relative}
 /* no celular a seta da última página mantém o formato de seta (a regra das setas verticais da página inicial não vale aqui) */
 @media (max-width:560px){.final .seta{padding:0 calc(var(--ponta)*.75 + 4px) 0 calc(var(--ponta) + 4px);clip-path:polygon(0 0,calc(100% - var(--ponta)) 0,100% 50%,calc(100% - var(--ponta)) 100%,0 100%,var(--ponta) 50%)}}
 .contracapa{background:var(--vermelho);justify-content:center;align-items:center}
-.contracapa .selo{background:var(--fundo);border-radius:10px;padding:.8em 1em;display:flex;gap:.4em;align-items:center}
-.contracapa img{height:2em}
+.contracapa .selo{background:var(--fundo);border-radius:10px;padding:.8em 1em;display:flex;align-items:center;width:80%}
+.contracapa img{width:100%;height:auto;display:block}
 .contracapa .capa-faixa{top:auto}
 .branco{background:var(--papel)}
 .titulo-pg{background:var(--azul);color:#fff;padding:12% 11%;justify-content:center;border-radius:6px 0 0 6px}
@@ -195,7 +195,7 @@ main{max-width:1300px;margin:0 auto;padding:0 16px 48px;position:relative}
 
 </main>
 
-<script src="conteudo.js?v=22"></script>
+<script src="conteudo.js?v=23"></script>
 <script>
 (function(){
 const D=window.PAINEL, E=D.etapas, O=D.opcoes;
@@ -370,7 +370,7 @@ function paginasDa(e){
   pg.push({cls:"final",html: prox
     ? `<button class="seta" type="button" data-etapa="${prox.id}"><span class="seta-numero" aria-hidden="true">${i+2}</span><span class="seta-texto">${esc(prox.nome)}</span></button><button class="inicio-btn" type="button" data-jornada>← Jornada</button>`
     : `<button class="seta" type="button" data-inicio><span class="seta-texto">Voltar à\npágina inicial</span></button>`});
-  pg.push({cls:"contracapa",html:`<div class="selo"><img src="assets/logo-espm.png" alt="ESPM"><img src="assets/logo-msp.png" alt="MSP Estúdios"></div><div class="capa-faixa"></div>`});
+  pg.push({cls:"contracapa",html:`<div class="selo"><img src="assets/logo-ciso-espm-msp.png" alt="CISO, ESPM e MSP Estúdios"></div><div class="capa-faixa"></div>`});
   return pg;
 }
 const face=(p,lado)=>p?`<div class="face ${lado}"><div class="pg ${p.cls}">${p.html}</div><div class="sombra"></div></div>`:`<div class="face ${lado}"><div class="pg branco"></div><div class="sombra"></div></div>`;
