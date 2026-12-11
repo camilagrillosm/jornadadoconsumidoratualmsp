@@ -1,6 +1,6 @@
 # Jornada Antiga da Visita — MSP Estúdios
 
-Painel interativo da apresentação de case *A jornada do consumidor na visita pedagógica ao MSP*.
+Painel interativo da apresentação de case *A jornada do consumidor na visita pedagógica à MSP*.
 
 ## Como funciona
 1. **Página inicial**: mostra as setas da jornada, numeradas. Clique em uma etapa para abri-la.

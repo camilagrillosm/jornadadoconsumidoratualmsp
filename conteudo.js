@@ -16,7 +16,7 @@
  */
 
 window.PAINEL = {
-  cabecalho: "Apresentação de case: <em>A jornada consumidor na visita pedagógica ao MSP</em>",
+  cabecalho: "Apresentação de case: <em>A jornada consumidor na visita pedagógica à MSP</em>",
   tituloInicial: "Jornada antiga<br>da visita",
 
   opcoes: [
@@ -29,8 +29,8 @@ window.PAINEL = {
   etapas: [
     {
       id: "chegada",
-      nome: "Chegada\nao MSP\nEstúdios",
-      titulo: "Chegada ao MSP Estúdios",
+      nome: "Chegada\nà MSP\nEstúdios",
+      titulo: "Chegada à MSP Estúdios",
       conteudo: {
         sentimentos: `
           <p><strong>Empolgação &amp; alívio</strong></p>
@@ -42,7 +42,7 @@ window.PAINEL = {
         agentes: `
           <ul>
             <li>Professores</li>
-            <li>Funcionários do MSP</li>
+            <li>Funcionários da MSP</li>
             <li>Monitores da visita</li>
             <li>Estudantes</li>
           </ul>
@@ -61,7 +61,7 @@ window.PAINEL = {
       conteudo: {
         sentimentos: `
           <p><strong>Ansiedade &amp; desconforto</strong></p>
-          <p><u><strong>Expectativa</strong></u>: Começar logo o passeio para poder brincar e conhecer o MSP</p>
+          <p><u><strong>Expectativa</strong></u>: Começar logo o passeio para poder brincar e conhecer a MSP</p>
         `,
         acontece: `
           <p>Vídeo de boas-vindas, com aparição dos primeiros personagens e explicação da visita</p>
@@ -86,15 +86,15 @@ window.PAINEL = {
     },
     {
       id: "museu",
-      nome: "“Museu”\ndo MSP",
-      titulo: "“Museu” do MSP",
+      nome: "“Museu”\nda MSP",
+      titulo: "“Museu” da MSP",
       conteudo: {
         sentimentos: `
           <p><strong>Curiosidade &amp; atenção</strong></p>
           <p><u><strong>Expectativa</strong></u>: Aprender sobre os desenhos e poder fazer perguntas</p>
         `,
         acontece: `
-          <p>Monitor mostra itens da história do MSP, como gibis antigos e produções importantes e explica eles</p>
+          <p>Monitor mostra itens da história da MSP, como gibis antigos e produções importantes e explica eles</p>
         `,
         agentes: `
           <ul>
@@ -232,7 +232,7 @@ window.PAINEL = {
           <p><u><strong>Expectativa</strong></u>: Comprar coisas que possam (ou não) combinar com amigos</p>
         `,
         acontece: `
-          <p>Estudantes são liberados para irem até a lojinha do MSP e comprarem suvenires.</p>
+          <p>Estudantes são liberados para irem até a lojinha da MSP e comprarem suvenires.</p>
         `,
         agentes: `
           <ul>
